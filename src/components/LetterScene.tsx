@@ -1,39 +1,24 @@
 import { useMemo, useState } from "react";
 
 const LETTER_LINES = [
-  { text: "My dearest you,", display: true },
+  { text: "Dear Nushi,", display: true },
   { text: "" },
-
-  { text: "Happy Birthday ❤️", display: true },
+  { text: "Happy Birthday! ❤️", display: true },
   { text: "" },
-
-  { text: "You somehow make normal days feel less normal," },
-  { text: "boring moments feel like something worth remembering," },
+  { text: "I hope this year brings you new places to explore," },
+  { text: "good food to discover, and people who make you laugh until your cheeks hurt." },
   { text: "" },
-
-  { text: "Honestly… it’s a bit suspicious 😄" },
+  { text: "Keep being curious, a little unpredictable," },
+  { text: "and wonderfully yourself." },
   { text: "" },
-
-  { text: "If smiles had a permanent address, it would be your face." },
-  { text: "If chaos had a favorite target, it would be me when I’m around you." },
+  { text: "I hope today is full of the things you love —" },
+  { text: "your favourite treats, lovely surprises, and zero unnecessary stress. 😄" },
   { text: "" },
-
-  { text: "I hope today treats you exactly how you deserve—" },
-  { text: "happy, a little extra special… and slightly dramatic 😌" },
+  { text: "You deserve a year that feels as lovely as the joy you bring to others." },
   { text: "" },
-
-  { text: "And whenever you’re free…" },
-  { text: "I’d like to steal you for a tiny celebration." },
+  { text: "Have the happiest birthday, Nushi. 🌷", display: true },
   { text: "" },
-
-  { text: "Just you, me and a shake 🥤✨", display: true },
-  { text: "" },
-
-  { text: "No pressure… but also a little pressure 😏" },
-  { text: "" },
-
-  { text: "A little obsessed,", display: true },
-  { text: "Yours 😉", display: true },
+  { text: "Someone who wanted to make your day a little more special 😉", display: true },
 ];
 
 const PETALS = ["🌸", "🌷", "💮", "🌹"];
@@ -93,13 +78,13 @@ export const LetterScene = () => {
 const ClosedEnvelope = ({ onOpen }: { onOpen: () => void }) => (
   <div className="relative z-10 flex flex-col items-center text-center">
     <p className="mb-2 text-xs uppercase tracking-[0.45em] text-romantic-deep/60">
-      one last little thing
+      a little birthday note
     </p>
     <h2 className="font-display text-5xl md:text-6xl text-romantic mb-4">
-      A letter, just for you 💌
+      A letter for Nushi 💌
     </h2>
     <p className="text-romantic-deep/75 max-w-md mb-12 italic">
-      Some things don’t fit in a chat bubble. So I wrote them down.
+      A few birthday wishes, written down just for you.
     </p>
 
     <button
