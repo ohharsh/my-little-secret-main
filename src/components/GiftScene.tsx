@@ -1,63 +1,60 @@
 import { useState } from "react";
-import lotusImg from "@/assets/gifts/lotus.jpg";
-import cakeImg from "@/assets/gifts/cake.jpg";
-import ferreroImg from "@/assets/gifts/ferrero.jpg";
 import { LetterScene } from "./LetterScene";
 
 type Gift = {
   id: string;
   emoji: string;
   name: string;
-  image: string;
   tagline: string;
   sweet: string[];
   funny: string[];
+  backdrop: string;
 };
 
 const GIFTS: Gift[] = [
   {
-    id: "lotus",
-    emoji: "🌸",
-    name: "A Lotus",
-    image: lotusImg,
-    tagline: "A little flower for someone who makes things brighter.",
+    id: "pani-puri",
+    emoji: "🥣",
+    name: "Pani Puri",
+    tagline: "Because happiness is round, crispy, and full of spicy water.",
+    backdrop: "from-amber-200/80 via-orange-100 to-yellow-50",
     sweet: [
-      "A lotus manages to bloom through all kinds of mess. A pretty good reminder that lovely things can grow anywhere. 🌸",
-      "You have a way of making the people around you feel a little lighter. I hope you never forget that.",
-      "A small flower for a person who is genuinely one of a kind.",
+      "A birthday without your favourite pani puri would be a pretty incomplete celebration.",
+      "May life always serve you the perfect balance of sweet, spicy, and a little extra tangy.",
     ],
     funny: [
-      "Please accept this flower. It requires less watering than a real one, and I require less gardening knowledge. 😌",
+      "Important question: are you a one-by-one pani puri person or do you trust the vendor with the last one? Choose wisely. 😂",
+      "Calories don't count on birthdays. Especially when the pani puri is this good.",
     ],
   },
   {
-    id: "cake",
-    emoji: "🎂",
-    name: "A Tin Cake",
-    image: cakeImg,
-    tagline: "A little birthday happiness from your favourite spot in Vastrapur 🍰",
+    id: "plushy",
+    emoji: "🧸",
+    name: "A Plushy",
+    tagline: "A soft little hug for whenever you need one.",
+    backdrop: "from-rose-200/80 via-pink-100 to-orange-50",
     sweet: [
-      "I remembered this one because I remember the little things you like. And those little things matter.",
-      "I hope your day has good cake, great company, and plenty of reasons to smile.",
+      "For the days when you need a hug but I'm not around, here's a tiny, fluffy substitute.",
+      "May you always feel cared for, appreciated, and surrounded by the softest things in life.",
     ],
     funny: [
-      "Cake has layers. You have layers. At least the cake comes with clear instructions. 🎂",
-      "Birthday calories are on vacation. Please don't question the science.",
+      "It is officially your new cuddle buddy. I expect absolutely no jealousy from you. 😌",
+      "Unlike people, this one will never argue about where to eat.",
     ],
   },
   {
-    id: "ferrero",
-    emoji: "🍫",
-    name: "Ferrero Rocher",
-    image: ferreroImg,
-    tagline: "A little golden something for a pretty special person ✨",
+    id: "flowers",
+    emoji: "💐",
+    name: "Flowers",
+    tagline: "A little colour for someone who brightens things up.",
+    backdrop: "from-fuchsia-200/70 via-pink-100 to-violet-50",
     sweet: [
-      "A little golden treat for someone who brings her own sparkle.",
-      "You make ordinary moments feel memorable. That's a pretty lovely thing to be able to do.",
+      "Flowers don't need a reason to be lovely. Neither do you.",
+      "I hope your year blooms with new adventures, happy surprises, and a hundred little reasons to smile.",
     ],
     funny: [
-      "I considered getting you something less fancy, but then I remembered who we're talking about. 😌",
-      "Sharing is caring. But I'm not judging if you keep every single one.",
+      "They'll look lovely, but let's be honest — they're still competing with you. 🌷",
+      "No need to put them on your best behaviour. They're already trying to impress you.",
     ],
   },
 ];
@@ -70,13 +67,11 @@ export const GiftScene = () => {
 
     return (
       <div className="relative z-10 flex min-h-screen flex-col items-center justify-center px-6 py-12 text-center">
-        <div className="relative mb-6 animate-burst">
-          <div className="absolute -inset-4 rounded-full bg-gradient-magic opacity-60 blur-2xl" />
-          <img
-            src={picked.image}
-            alt={picked.name}
-            className="relative h-56 w-56 md:h-72 md:w-72 rounded-full object-cover border-4 border-white shadow-romantic"
-          />
+        <div className={`relative mb-6 flex h-56 w-56 md:h-72 md:w-72 items-center justify-center rounded-full bg-gradient-to-br ${picked.backdrop} shadow-romantic animate-burst`}>
+          <div className="absolute -inset-4 rounded-full bg-gradient-magic opacity-50 blur-2xl" />
+          <span className="relative select-none text-8xl md:text-9xl" role="img" aria-label={picked.name}>
+            {picked.emoji}
+          </span>
         </div>
 
         <h2 className="font-display text-5xl md:text-6xl text-romantic mb-2">
@@ -132,14 +127,11 @@ export const GiftScene = () => {
             style={{ animationDelay: `${i * 0.15}s` }}
             className="group relative overflow-hidden rounded-3xl bg-white/70 backdrop-blur border border-romantic-pink/30 shadow-soft hover:shadow-romantic transition-all duration-500 hover:-translate-y-2 animate-fade-in text-left"
           >
-            <div className="relative h-52 overflow-hidden">
-              <img
-                src={gift.image}
-                alt={gift.name}
-                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-romantic-deep/40 to-transparent" />
-              <div className="absolute top-3 right-3 text-3xl">{gift.emoji}</div>
+            <div className={`relative flex h-52 items-center justify-center overflow-hidden bg-gradient-to-br ${gift.backdrop}`}>
+              <span className="select-none text-8xl transition-transform duration-500 group-hover:scale-110" role="img" aria-label={gift.name}>
+                {gift.emoji}
+              </span>
+              <span className="absolute right-3 top-3 text-2xl">✨</span>
             </div>
             <div className="p-6">
               <h3 className="font-display text-3xl text-romantic mb-1">
