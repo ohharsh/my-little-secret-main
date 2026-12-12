@@ -1,152 +1,140 @@
 import { useState } from "react";
-import { LetterScene } from "./LetterScene";
+import { Ornament, Photo, Sparkle } from "./Decor";
 
 type Gift = {
   id: string;
-  emoji: string;
+  photo: string;
   name: string;
   tagline: string;
-  sweet: string[];
-  funny: string[];
-  backdrop: string;
+  lines: string[];
+  tilt: string;
+  focus?: string;
 };
 
 const GIFTS: Gift[] = [
   {
     id: "pani-puri",
-    emoji: "🥣",
+    photo: "/photos/pani-puri.jpg",
     name: "Pani Puri",
-    tagline: "Because happiness is round, crispy, and full of spicy water.",
-    backdrop: "from-amber-200/80 via-orange-100 to-yellow-50",
-    sweet: [
-      "A birthday without your favourite pani puri would be a pretty incomplete celebration.",
-      "May life always serve you the perfect balance of sweet, spicy, and a little extra tangy.",
-    ],
-    funny: [
-      "Important question: are you a one-by-one pani puri person or do you trust the vendor with the last one? Choose wisely. 😂",
-      "Calories don't count on birthdays. Especially when the pani puri is this good.",
+    tagline: "Round, crunchy, a little chaotic. Basically you, in snack form.",
+    tilt: "-rotate-2",
+    lines: [
+      "Spicy enough to make your eyes water, and you still can't resist going back for more.",
+      "Tears in your eyes, nose running, still saying \"bhaiya, ek aur.\" Honestly, respect.",
+      "A little spicy, a little sweet, and impossible to resist. Sounds like someone I know.",
     ],
   },
   {
     id: "plushy",
-    emoji: "🧸",
+    photo: "/photos/plushy.jpg",
+    focus: "object-[50%_85%]",
     name: "A Plushy",
-    tagline: "A soft little hug for whenever you need one.",
-    backdrop: "from-rose-200/80 via-pink-100 to-orange-50",
-    sweet: [
-      "For the days when you need a hug but I'm not around, here's a tiny, fluffy substitute.",
-      "May you always feel cared for, appreciated, and surrounded by the softest things in life.",
-    ],
-    funny: [
-      "It is officially your new cuddle buddy. I expect absolutely no jealousy from you. 😌",
-      "Unlike people, this one will never argue about where to eat.",
+    tagline: "A very soft, very patient listener. Available all day, every day.",
+    tilt: "rotate-1",
+    lines: [
+      "It will listen to every single rant and never once reply with \"Thik hai, chalo...\"",
+      "Hug it when you're happy, squeeze it when you're annoyed. It knew what it signed up for.",
+      "It comes with sunglasses, so it's already cooler than most people you know.",
+      "For the days you need a hug and nobody's around, here's a fluffy backup.",
     ],
   },
   {
     id: "flowers",
-    emoji: "💐",
+    photo: "/photos/flowers.jpg",
     name: "Flowers",
-    tagline: "A little colour for someone who brightens things up.",
-    backdrop: "from-fuchsia-200/70 via-pink-100 to-violet-50",
-    sweet: [
-      "Flowers don't need a reason to be lovely. Neither do you.",
-      "I hope your year blooms with new adventures, happy surprises, and a hundred little reasons to smile.",
-    ],
-    funny: [
-      "They'll look lovely, but let's be honest — they're still competing with you. 🌷",
-      "No need to put them on your best behaviour. They're already trying to impress you.",
+    tagline: "Some colour for someone who already brings plenty of her own.",
+    tilt: "-rotate-1",
+    lines: [
+      "Confession: flowers were never really my thing. But you love them, so here they are.",
+      "And honestly, now I get it. Bright, colourful, and they make everything around them feel a little happier. Remind you of anyone?",
+      "Fair warning: they will try to look better than you in photos. They will lose.",
     ],
   },
 ];
 
+const GiftDetail = ({ gift, onBack }: { gift: Gift; onBack: () => void }) => (
+  <div
+    role="dialog"
+    aria-modal="true"
+    aria-label={gift.name}
+    className="bg-gradient-dreamy fixed inset-0 z-40 flex flex-col items-center overflow-y-auto px-6 py-16 text-center animate-fade-in md:justify-center"
+  >
+    <p className="mb-6 text-xs uppercase tracking-[0.45em] text-romantic-deep/60">your gift</p>
+
+    <div className="grid w-full max-w-5xl items-center gap-10 md:grid-cols-2">
+      <div className={`polaroid mx-auto w-64 md:w-80 ${gift.tilt}`}>
+        <Photo src={gift.photo} alt={gift.name} className={`aspect-[4/5] w-full ${gift.focus ?? ""}`} />
+        <p className="font-script pt-3 text-2xl text-romantic-deep/80">{gift.name}</p>
+      </div>
+
+      <div className="paper rounded-2xl border border-romantic-gold/30 p-8 text-left shadow-soft md:p-10">
+        <h2 className="font-display text-5xl text-romantic md:text-6xl">{gift.name}</h2>
+        <p className="font-display mt-2 text-xl italic text-romantic-deep/70">{gift.tagline}</p>
+        <div className="gold-rule my-6" />
+        <ul className="space-y-4">
+          {gift.lines.map((line, i) => (
+            <li
+              key={i}
+              className="flex gap-3 leading-relaxed text-romantic-deep/85 animate-line-reveal"
+              style={{ animationDelay: `${0.2 + i * 0.15}s` }}
+            >
+              <Sparkle size={12} className="mt-1.5 shrink-0" />
+              <span>{line}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <button
+      onClick={onBack}
+      className="mt-12 rounded-full border border-romantic-gold/50 bg-white/70 px-8 py-2.5 text-sm tracking-wide text-romantic-deep backdrop-blur transition hover:bg-white hover:shadow-soft"
+    >
+      Back to all gifts
+    </button>
+  </div>
+);
+
 export const GiftScene = () => {
   const [picked, setPicked] = useState<Gift | null>(null);
 
-  if (picked) {
-    const allQuotes = [...picked.sweet, ...picked.funny];
-
-    return (
-      <div className="relative z-10 flex min-h-screen flex-col items-center justify-center px-6 py-12 text-center">
-        <div className={`relative mb-6 flex h-56 w-56 md:h-72 md:w-72 items-center justify-center rounded-full bg-gradient-to-br ${picked.backdrop} shadow-romantic animate-burst`}>
-          <div className="absolute -inset-4 rounded-full bg-gradient-magic opacity-50 blur-2xl" />
-          <span className="relative select-none text-8xl md:text-9xl" role="img" aria-label={picked.name}>
-            {picked.emoji}
-          </span>
-        </div>
-
-        <h2 className="font-display text-5xl md:text-6xl text-romantic mb-2">
-          {picked.name} for you {picked.emoji}
-        </h2>
-        <p className="max-w-lg text-romantic-deep/80 italic text-lg mb-10">
-          {picked.tagline}
-        </p>
-
-        <div className="rounded-2xl bg-white/70 backdrop-blur border border-romantic-pink/30 p-6 text-left shadow-soft max-w-2xl w-full mb-8">
-          <p className="font-display text-2xl text-romantic mb-4">
-            A few words, just for you 💖
-          </p>
-          <ul className="space-y-3">
-            {allQuotes.map((line, i) => (
-              <li key={i} className="text-romantic-deep/85 leading-relaxed">
-                {line}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <button
-          onClick={() => setPicked(null)}
-          className="rounded-full bg-white/70 backdrop-blur border-2 border-romantic-pink/40 px-6 py-2 text-romantic-deep hover:bg-white transition"
-        >
-          Pick another 💕
-        </button>
-      </div>
-    );
-  }
-
   return (
-    <div className="relative z-10 flex min-h-screen flex-col items-center justify-center px-6 py-12 text-center">
-      <p className="mb-3 text-sm uppercase tracking-[0.4em] text-romantic-deep/70">
-        made with a little extra thought
-      </p>
-      <h1 className="font-display text-5xl md:text-6xl text-romantic mb-3">
-        Happy Birthday, Nushi! ❤️
+    <>
+    {picked && <GiftDetail gift={picked} onBack={() => setPicked(null)} />}
+    <section className="relative z-10 flex flex-col items-center px-6 pt-20 pb-12 text-center">
+      <h1 className="font-display text-5xl leading-tight text-romantic md:text-7xl">
+        Happy Birthday,
       </h1>
-      <h2 className="font-display text-3xl md:text-4xl text-romantic mb-4">
-        Your little corner of the internet 🎀
-      </h2>
-      <p className="text-romantic-deep/80 mb-12 max-w-md">
-        Three tiny gifts, a few silly lines, and a birthday note. Explore in any order — no instructions, no quizzes. Just enjoy. 😊
+      <p className="font-script text-rose-gold mt-2 px-6 pb-4 text-7xl leading-normal md:text-9xl">Nushi</p>
+      <Ornament className="my-8" />
+      <p className="max-w-lg text-lg leading-relaxed text-romantic-deep/75">
+        Three small gifts, a few things worth saying, and one letter at the end.
+        Open them in any order. There's no wrong way to do this.
       </p>
 
-      <div className="grid gap-6 md:grid-cols-3 max-w-5xl w-full">
+      <div className="mt-16 grid w-full max-w-5xl gap-12 md:grid-cols-3 md:gap-8">
         {GIFTS.map((gift, i) => (
           <button
             key={gift.id}
             onClick={() => setPicked(gift)}
             style={{ animationDelay: `${i * 0.15}s` }}
-            className="group relative overflow-hidden rounded-3xl bg-white/70 backdrop-blur border border-romantic-pink/30 shadow-soft hover:shadow-romantic transition-all duration-500 hover:-translate-y-2 animate-fade-in text-left"
+            className={`polaroid group mx-auto w-64 animate-fade-in text-center transition-all duration-500 hover:-translate-y-2 hover:rotate-0 hover:shadow-romantic md:w-full ${gift.tilt}`}
           >
-            <div className={`relative flex h-52 items-center justify-center overflow-hidden bg-gradient-to-br ${gift.backdrop}`}>
-              <span className="select-none text-8xl transition-transform duration-500 group-hover:scale-110" role="img" aria-label={gift.name}>
-                {gift.emoji}
-              </span>
-              <span className="absolute right-3 top-3 text-2xl">✨</span>
+            <div className="overflow-hidden">
+              <Photo
+                src={gift.photo}
+                alt={gift.name}
+                className={`aspect-[4/5] w-full transition-transform duration-700 group-hover:scale-105 ${gift.focus ?? ""}`}
+              />
             </div>
-            <div className="p-6">
-              <h3 className="font-display text-3xl text-romantic mb-1">
-                {gift.name}
-              </h3>
-              <p className="text-sm text-romantic-deep/70">{gift.tagline}</p>
-              <p className="mt-4 text-sm text-romantic/80">Open your gift →</p>
-            </div>
+            <p className="font-script pt-3 text-3xl text-romantic-deep">{gift.name}</p>
+            <p className="mt-1 text-xs uppercase tracking-[0.3em] text-romantic-deep/50 transition group-hover:text-romantic-deep/80">
+              open
+            </p>
           </button>
         ))}
       </div>
-
-      <div className="w-full mt-16">
-        <LetterScene />
-      </div>
-    </div>
+    </section>
+    </>
   );
 };

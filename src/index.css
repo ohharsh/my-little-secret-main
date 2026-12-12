@@ -8,23 +8,24 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    --background: 350 100% 97%;
-    --foreground: 340 40% 20%;
+    --background: 36 60% 97%;
+    --foreground: 345 25% 25%;
 
-    --romantic-pink: 340 85% 70%;
-    --romantic-rose: 350 90% 80%;
-    --romantic-blush: 340 100% 92%;
-    --romantic-cream: 40 80% 95%;
-    --romantic-gold: 38 90% 65%;
-    --romantic-deep: 340 60% 35%;
+    --romantic-pink: 350 42% 66%;
+    --romantic-rose: 355 48% 82%;
+    --romantic-blush: 18 60% 93%;
+    --romantic-cream: 38 55% 96%;
+    --romantic-gold: 30 42% 60%;
+    --romantic-deep: 345 32% 30%;
 
-    --gradient-dreamy: linear-gradient(135deg, hsl(340 100% 92%) 0%, hsl(350 90% 88%) 50%, hsl(20 90% 92%) 100%);
-    --gradient-sunset: linear-gradient(135deg, hsl(340 85% 75%) 0%, hsl(20 90% 78%) 100%);
-    --gradient-magic: linear-gradient(135deg, hsl(340 90% 80%) 0%, hsl(280 70% 80%) 50%, hsl(20 90% 82%) 100%);
+    --gradient-dreamy: linear-gradient(165deg, hsl(38 60% 97%) 0%, hsl(22 55% 94%) 45%, hsl(350 42% 92%) 100%);
+    --gradient-sunset: linear-gradient(135deg, hsl(350 40% 64%) 0%, hsl(26 45% 66%) 100%);
+    --gradient-magic: linear-gradient(135deg, hsl(350 48% 86%) 0%, hsl(32 55% 84%) 50%, hsl(20 50% 90%) 100%);
+    --gradient-gold: linear-gradient(90deg, transparent, hsl(30 42% 60% / 0.9), transparent);
 
-    --shadow-romantic: 0 20px 60px -15px hsl(340 80% 60% / 0.4);
-    --shadow-soft: 0 10px 40px -10px hsl(340 60% 70% / 0.3);
-    --shadow-glow: 0 0 80px hsl(340 100% 80% / 0.6);
+    --shadow-romantic: 0 24px 60px -20px hsl(345 35% 30% / 0.35);
+    --shadow-soft: 0 12px 36px -14px hsl(345 30% 35% / 0.25);
+    --shadow-glow: 0 0 60px hsl(30 60% 80% / 0.6);
 
     --card: 0 0% 100%;
     --card-foreground: 222.2 84% 4.9%;
@@ -120,7 +121,15 @@ All colors MUST be HSL.
   }
 
   h1, h2, h3, .font-display {
-    font-family: 'Dancing Script', cursive;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  .font-script {
+    font-family: 'Parisienne', cursive;
+    font-weight: 400;
+    letter-spacing: 0;
   }
 }
 
@@ -132,6 +141,42 @@ All colors MUST be HSL.
   .shadow-soft { box-shadow: var(--shadow-soft); }
   .shadow-glow { box-shadow: var(--shadow-glow); }
   .text-romantic { color: hsl(var(--romantic-deep)); }
+  .text-rose-gold {
+    background: linear-gradient(120deg, hsl(350 40% 55%), hsl(28 48% 58%), hsl(350 40% 55%));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    /* Room for script swashes so the gradient doesn't clip the letters */
+    display: inline-block;
+    padding: 0.05em 0.2em 0.15em;
+  }
+  .gold-rule { height: 1px; background: var(--gradient-gold); }
+
+  /* Subtle paper grain */
+  .paper {
+    background-color: hsl(var(--romantic-cream));
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.3 0 0 0 0 0.25 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Polaroid frame */
+  .polaroid {
+    background: white;
+    padding: 0.75rem 0.75rem 3rem;
+    box-shadow: 0 18px 40px -18px hsl(345 35% 25% / 0.45), 0 2px 6px hsl(345 30% 30% / 0.08);
+  }
+
+  /* Gentle confetti */
+  @keyframes confetti-fall {
+    0%   { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 1; }
+    85%  { opacity: 1; }
+    100% { transform: translate3d(var(--cx, 0px), 105vh, 0) rotate(var(--cr, 540deg)); opacity: 0; }
+  }
+  .animate-confetti { animation: confetti-fall cubic-bezier(0.25, 0.6, 0.5, 1) forwards; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-float-up, .animate-petal, .animate-confetti, .animate-twinkle,
+    .animate-envelope-float, .animate-glow-pulse { animation: none !important; opacity: 0.6; }
+  }
 
   @keyframes float-up {
     0% { transform: translateY(100vh) translateX(0) rotate(0deg); opacity: 0; }
